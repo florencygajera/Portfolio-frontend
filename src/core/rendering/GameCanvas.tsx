@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, AdaptiveEvents, Sky } from "@react-three/drei";
 import { GameScene } from "../../app/GameScene";
 
-export const GameCanvas = (): JSX.Element => {
+export const GameCanvas = () => {
   return (
     <Canvas
       className="game-canvas"

@@ -4,14 +4,14 @@ import { WORLD_ZONES } from "./worldData";
 
 const AiLabZone = lazy(() => import("./zones/AiLabZone"));
 
-const Ground = (): JSX.Element => (
+const Ground = () => (
   <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 30]}>
     <planeGeometry args={[180, 180, 40, 40]} />
     <meshStandardMaterial color="#8ccf7e" roughness={1} />
   </mesh>
 );
 
-export const World = (): JSX.Element => {
+export const World = () => {
   return (
     <group>
       <Ground />

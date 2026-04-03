@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { Color } from "three";
 import { useGameStore } from "../../core/state/gameStore";
 
-export const Player = (): JSX.Element => {
+export const Player = () => {
   const player = useGameStore((state) => state.player);
 
   const bodyColor = useMemo(() => new Color("#7f5539"), []);

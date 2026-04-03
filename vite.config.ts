@@ -5,6 +5,15 @@ export default defineConfig({
   plugins: [react()],
   build: {
     sourcemap: false,
-    chunkSizeWarningLimit: 900
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ["react", "react-dom", "zustand"],
+          three: ["three"],
+          r3f: ["@react-three/fiber", "@react-three/drei"]
+        }
+      }
+    }
   }
 });

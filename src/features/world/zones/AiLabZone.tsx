@@ -1,6 +1,6 @@
 import { Instances, Instance, Text } from "@react-three/drei";
 
-const AiLabZone = (): JSX.Element => {
+const AiLabZone = () => {
   return (
     <group position={[18, 0, 28]}>
       <mesh castShadow position={[0, 2.5, 0]}>

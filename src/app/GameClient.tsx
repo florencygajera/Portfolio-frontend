@@ -4,7 +4,7 @@ import { HUD } from "../features/hud/HUD";
 import { fetchLeaderboard } from "../core/api/leaderboard";
 import { useGameStore } from "../core/state/gameStore";
 
-export const GameClient = (): JSX.Element => {
+export const GameClient = () => {
   const setLeaderboard = useGameStore((state) => state.setLeaderboard);
   const setLeaderboardLoading = useGameStore((state) => state.setLeaderboardLoading);
 

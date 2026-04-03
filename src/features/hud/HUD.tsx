@@ -1,7 +1,7 @@
 import { formatTimeMs } from "../../shared/utils/math";
 import { useGameStore } from "../../core/state/gameStore";
 
-export const HUD = (): JSX.Element => {
+export const HUD = () => {
   const player = useGameStore((state) => state.player);
   const race = useGameStore((state) => state.race);
   const interaction = useGameStore((state) => state.interaction);
