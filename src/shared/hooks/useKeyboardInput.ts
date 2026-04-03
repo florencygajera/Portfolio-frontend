@@ -45,6 +45,7 @@ export const useKeyboardInput = (): MutableRefObject<KeyboardState> => {
           stateRef.current.sprint = true;
           break;
         case "KeyE":
+        case "Enter":
           stateRef.current.interactPressed = true;
           break;
         default:
@@ -73,6 +74,10 @@ export const useKeyboardInput = (): MutableRefObject<KeyboardState> => {
         case "ShiftLeft":
         case "ShiftRight":
           stateRef.current.sprint = false;
+          break;
+        case "KeyE":
+        case "Enter":
+          stateRef.current.interactPressed = false;
           break;
         default:
           break;

@@ -31,6 +31,23 @@ export const HUD = () => {
         ) : null}
       </section>
 
+      {interaction.panelOpen ? (
+        <section className="hud-inspect-panel">
+          <h2>{interaction.revealedHeading}</h2>
+          <p>{interaction.revealedSummary}</p>
+          <ul>
+            {interaction.revealedDetails.map((detail, index) => (
+              <li key={`${interaction.revealedZoneId}_${index}`}>{detail}</li>
+            ))}
+          </ul>
+          {interaction.revealedCtaLabel && interaction.revealedCtaUrl ? (
+            <a href={interaction.revealedCtaUrl} target="_blank" rel="noreferrer" className="hud-cta-link">
+              {interaction.revealedCtaLabel}
+            </a>
+          ) : null}
+        </section>
+      ) : null}
+
       <section className="hud-right">
         <h3>Leaderboard</h3>
         {network.leaderboardLoading ? <p>Loading...</p> : null}
@@ -48,7 +65,7 @@ export const HUD = () => {
         ) : null}
       </section>
 
-      <div className="hud-center-tip">Click scene to lock camera mouse-look</div>
+      <div className="hud-center-tip">Click scene to lock mouse camera. Enter to interact.</div>
     </>
   );
 };

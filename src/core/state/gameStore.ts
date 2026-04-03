@@ -33,6 +33,13 @@ type InteractionState = {
   hint: string;
   focusedTitle: string;
   focusedDescription: string;
+  revealedZoneId: string | null;
+  revealedHeading: string;
+  revealedSummary: string;
+  revealedDetails: string[];
+  revealedCtaLabel: string;
+  revealedCtaUrl: string;
+  panelOpen: boolean;
 };
 
 type NetworkState = {
@@ -78,6 +85,20 @@ const initialRace: RaceState = {
   finalMs: 0
 };
 
+const initialInteraction: InteractionState = {
+  activeZoneId: null,
+  hint: "Explore zones. Press Enter near a marker.",
+  focusedTitle: "",
+  focusedDescription: "",
+  revealedZoneId: null,
+  revealedHeading: "",
+  revealedSummary: "",
+  revealedDetails: [],
+  revealedCtaLabel: "",
+  revealedCtaUrl: "",
+  panelOpen: false
+};
+
 export const useGameStore = create<GameStore>((set, get) => ({
   player: initialPlayer,
   camera: {
@@ -86,12 +107,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     distance: 8
   },
   race: initialRace,
-  interaction: {
-    activeZoneId: null,
-    hint: "Explore zones. Press E near beacons.",
-    focusedTitle: "",
-    focusedDescription: ""
-  },
+  interaction: initialInteraction,
   leaderboard: [],
   network: {
     onlineSubmitStatus: "idle",

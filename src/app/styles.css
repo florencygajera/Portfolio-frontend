@@ -51,7 +51,8 @@ body {
 .hud-top-left,
 .hud-bottom-left,
 .hud-right,
-.hud-center-tip {
+.hud-center-tip,
+.hud-inspect-panel {
   position: absolute;
   z-index: 20;
   pointer-events: none;
@@ -112,6 +113,53 @@ body {
 .hud-hint {
   margin: 0;
   font-size: 0.9rem;
+}
+
+.hud-inspect-panel {
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: min(660px, 92vw);
+  background: rgba(2, 16, 24, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.hud-inspect-panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.hud-inspect-panel p {
+  margin: 0;
+  color: #d1fae5;
+  font-size: 0.92rem;
+}
+
+.hud-inspect-panel ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1rem;
+}
+
+.hud-inspect-panel li {
+  margin: 0.22rem 0;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.hud-cta-link {
+  display: inline-flex;
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0f172a;
+  background: #86efac;
+  font-weight: 700;
+  pointer-events: auto;
 }
 
 .hud-right {
@@ -183,6 +231,11 @@ body {
     left: 0.6rem;
     bottom: 0.6rem;
     max-width: 60vw;
+  }
+
+  .hud-inspect-panel {
+    bottom: 5.8rem;
+    width: min(94vw, 560px);
   }
 
   .hud-center-tip {

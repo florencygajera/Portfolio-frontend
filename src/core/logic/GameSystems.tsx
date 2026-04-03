@@ -4,6 +4,7 @@ import { submitRaceResult } from "../api/leaderboard";
 import { useGameStore } from "../state/gameStore";
 import { FIXED_RACE_STEP_MS, MAX_FRAME_DELTA_MS } from "../../features/race/raceSystem";
 import { WORLD_ZONES } from "../../features/world/worldData";
+import { getZoneContent } from "../../features/world/zoneContent";
 import { useKeyboardInput } from "../../shared/hooks/useKeyboardInput";
 import { playBeep } from "../../shared/utils/audio";
 import { clamp, damp, distanceSquared, normalizeAngle } from "../../shared/utils/math";
@@ -107,14 +108,17 @@ export const GameSystems = (): null => {
         activeZoneId: nearestZone.id,
         focusedTitle: nearestZone.title,
         focusedDescription: nearestZone.description,
-        hint: nearestZone.type === "race_start" ? "Press E to start race" : "Press E to interact"
+        hint:
+          nearestZone.type === "race_start"
+            ? "Press Enter to inspect or start race"
+            : "Press Enter to reveal zone info"
       });
     } else {
       state.setInteraction({
         activeZoneId: null,
         focusedTitle: "",
         focusedDescription: "",
-        hint: "Ride to a zone and press E"
+        hint: "Ride to a zone marker and press Enter"
       });
     }
 
@@ -122,6 +126,18 @@ export const GameSystems = (): null => {
       interactLatchRef.current = true;
 
       if (nearestZone) {
+        const content = getZoneContent(nearestZone.id, nearestZone.title, nearestZone.description);
+
+        state.setInteraction({
+          revealedZoneId: nearestZone.id,
+          revealedHeading: content.heading,
+          revealedSummary: content.summary,
+          revealedDetails: content.details,
+          revealedCtaLabel: content.ctaLabel ?? "",
+          revealedCtaUrl: content.ctaUrl ?? "",
+          panelOpen: true
+        });
+
         playBeep(640, 75);
 
         if (nearestZone.type === "race_start") {
@@ -129,10 +145,16 @@ export const GameSystems = (): null => {
           state.setSubmitStatus("idle");
           playBeep(920, 120);
         }
-
-        if (nearestZone.type === "contact" && nearestZone.link) {
-          window.open(nearestZone.link, "_blank", "noopener,noreferrer");
-        }
+      } else if (state.interaction.panelOpen) {
+        state.setInteraction({
+          panelOpen: false,
+          revealedZoneId: null,
+          revealedHeading: "",
+          revealedSummary: "",
+          revealedDetails: [],
+          revealedCtaLabel: "",
+          revealedCtaUrl: ""
+        });
       }
     }
 
